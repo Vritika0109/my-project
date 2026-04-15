@@ -8,17 +8,21 @@ function Register() {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [rollNo, setRollNo] = useState(""); // ✅ added
   const [loading, setLoading] = useState(false);
+
   const navigate = useNavigate();
 
   const handleRegister = async (e) => {
     e.preventDefault();
     setLoading(true);
+
     try {
       const res = await axios.post(`${API_URL}/api/users/register`, {
         name: username,
         email,
         password,
+        rollNo, // ✅ added
       });
 
       if (res.data?.token) {
@@ -42,6 +46,7 @@ function Register() {
         <p className="title">Register</p>
         <p className="message">Signup now and get full access to our app.</p>
 
+        {/* Username */}
         <label>
           <input
             required
@@ -53,6 +58,7 @@ function Register() {
           <span>Username</span>
         </label>
 
+        {/* Email */}
         <label>
           <input
             required
@@ -64,6 +70,19 @@ function Register() {
           <span>Email</span>
         </label>
 
+        {/* Roll No (NEW) */}
+        <label>
+          <input
+            required
+            type="text"
+            className="input"
+            value={rollNo}
+            onChange={(e) => setRollNo(e.target.value)}
+          />
+          <span>Roll No</span>
+        </label>
+
+        {/* Password */}
         <label>
           <input
             required
@@ -86,5 +105,5 @@ function Register() {
     </div>
   );
 }
-  
+
 export default Register;

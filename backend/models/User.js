@@ -9,7 +9,7 @@ const userSchema = new mongoose.Schema({
   semester: { type: Number },
   skills: [{ type: String }],
   interests: [{ type: String }],
-  rollNo: { type: String, required: true, unique: true },
+  rollNo: { type: String, unique: true, required: true },
   availability: {
     weekday: [{ type: String }],
     weekend: [{ type: String }]

@@ -5,9 +5,10 @@ import { API_URL } from "../utils/api";
 import "./Auth.css";
 
 function Login({ setIsLoggedIn }) {
-  const [email, setEmail] = useState("");
+  const [rollNo, setRollNo] = useState(""); // ✅ changed
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -19,9 +20,10 @@ function Login({ setIsLoggedIn }) {
   const handleLogin = async (e) => {
     e.preventDefault();
     setLoading(true);
+
     try {
       const res = await axios.post(`${API_URL}/api/users/login`, {
-        email,
+        rollNo, // ✅ changed
         password,
       });
 
@@ -46,17 +48,19 @@ function Login({ setIsLoggedIn }) {
         <p className="title">Login</p>
         <p className="message">Access your account and projects.</p>
 
+        {/* Roll No instead of Email */}
         <label>
           <input
             required
-            type="email"
+            type="text"
             className="input"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            value={rollNo}
+            onChange={(e) => setRollNo(e.target.value)}
           />
-          <span>Email</span>
+          <span>Roll No</span>
         </label>
 
+        {/* Password */}
         <label>
           <input
             required

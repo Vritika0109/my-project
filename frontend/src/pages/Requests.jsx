@@ -56,6 +56,7 @@ function Requests() {
           <div key={`${req.projectId}-${req.senderId}`} className="request-card">
             <p><strong>Project:</strong> {req.projectName}</p>
             <p><strong>From:</strong> {req.senderName} ({req.senderEmail})</p>
+            <p><strong>Skills:</strong> {(req.senderSkills || []).join(", ") || "No skills listed"}</p>
             <button onClick={() => handleAccept(req.projectId, req.senderId)}>
               Accept
             </button>

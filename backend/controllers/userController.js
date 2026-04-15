@@ -47,31 +47,56 @@ const registerUser = async (req, res) => {
 // @desc Login user
 // @route POST /api/users/login
 // @access Public
+// @desc Login user with rollNo
+// @route POST /api/users/login
+// @access Public
 const loginUser = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { rollNo, password } = req.body;
 
-    if (!email || !password)
-      return res.status(400).json({ success: false, message: 'Please enter both email and password' });
+    // ✅ validation
+    if (!rollNo || !password) {
+      return res.status(400).json({
+        success: false,
+        message: "Please enter both roll number and password",
+      });
+    }
 
-    const user = await User.findOne({ email });
-    if (!user)
-      return res.status(400).json({ success: false, message: 'Invalid email or password' });
+    // 🔍 find user by rollNo
+    const user = await User.findOne({ rollNo });
 
+    if (!user) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid roll number or password",
+      });
+    }
+
+    // 🔐 check password
     const isMatch = await user.matchPassword(password);
-    if (!isMatch)
-      return res.status(400).json({ success: false, message: 'Invalid email or password' });
 
+    if (!isMatch) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid roll number or password",
+      });
+    }
+
+    // ✅ success
     return res.json({
       success: true,
       _id: user._id,
       name: user.name,
       email: user.email,
+      rollNo: user.rollNo,
       token: generateToken(user._id),
     });
   } catch (error) {
-    console.error('Login Error:', error.message);
-    return res.status(500).json({ success: false, message: 'Server error during login' });
+    console.error("Login Error:", error.message);
+    return res.status(500).json({
+      success: false,
+      message: "Server error during login",
+    });
   }
 };
 
